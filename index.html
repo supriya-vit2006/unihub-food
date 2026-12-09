@@ -1,0 +1,192 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>UniHub Food · VIT Vellore</title>
+  <meta name="description" content="UniHub Food: order from the canteen at VIT Vellore and skip the queue.">
+  <meta name="theme-color" content="#1d38a3">
+  <link rel="icon" href="hub/web/icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="hub/web/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="UniHub Food">
+  <script src="hub/web/sync.js"></script>
+  <link rel="stylesheet" href="hub/web/theme.css">
+  <link rel="stylesheet" href="hub/web/hub.css">
+    <script type="module" src="hub/web/app.js"></script>
+</head>
+<body>
+  <div class="splash" id="splash" aria-live="polite"><span class="mark" aria-hidden="true"></span><span>Opening UniHub…</span></div>
+
+  <!-- Sign in -->
+  <section class="auth" id="screen-auth" hidden aria-labelledby="auth-title">
+    <div class="auth-brand">
+      <div class="brand-row"><span class="mark" aria-hidden="true"></span><span class="brand">UniHub</span></div>
+      <h1 id="auth-title">Order from the canteen, skip the queue.</h1>
+      <p class="lead">For VIT Vellore students. Browse canteen menus, order ahead and pick up with a token.</p>
+      <ul class="auth-points">
+        <li><span class="dot"></span>Sign in with your @vitstudent.ac.in email</li>
+        <li><span class="dot"></span>We email you a 6-digit code, no password to remember</li>
+        <li><span class="dot"></span>Your food orders and details stay in one place</li>
+      </ul>
+    </div>
+
+    <div class="auth-card">
+      <form id="email-form" novalidate>
+        <h2>Sign in</h2>
+        <p class="muted">Use your college email. We’ll send a code to it.</p>
+        <label for="email">College email</label>
+        <input id="email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="name.surname2024@vitstudent.ac.in" required>
+        <p class="field-error" id="email-error" role="alert"></p>
+        <button class="btn primary" type="submit" id="send-btn">Send code</button>
+      </form>
+
+      <form id="code-form" novalidate hidden>
+        <h2>Check your email</h2>
+        <p class="muted">We sent a 6-digit code to <strong id="code-email"></strong>. It expires in 10 minutes.</p>
+        <div class="dev-note" id="dev-note" hidden></div>
+        <label for="code">Sign-in code</label>
+        <input id="code" name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="••••••" class="code-input" required>
+        <p class="field-error" id="code-error" role="alert"></p>
+        <button class="btn primary" type="submit" id="verify-btn">Sign in</button>
+        <div class="row-links">
+          <button type="button" class="link" id="resend-btn">Send a new code</button>
+          <button type="button" class="link" id="change-email">Use a different email</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- First sign-in: profile -->
+  <section class="onboard" id="screen-onboard" hidden aria-labelledby="ob-title">
+    <form class="sheet-card" id="onboard-form" novalidate>
+      <div class="brand-row small"><span class="mark" aria-hidden="true"></span><span class="brand">UniHub</span></div>
+      <h1 id="ob-title">A few details first</h1>
+      <p class="muted">Canteens see your name and number on your orders.</p>
+      <div class="grid2">
+        <div class="field"><label for="ob-name">Full name</label><input id="ob-name" name="name" autocomplete="name" required><p class="field-error" data-for="name"></p></div>
+        <div class="field"><label for="ob-reg">Registration number</label><input id="ob-reg" name="regNo" autocomplete="off" placeholder="22BCE1234" required><p class="field-error" data-for="regNo"></p></div>
+        <div class="field"><label for="ob-phone">Mobile number</label><input id="ob-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="98765 43210" required><p class="field-error" data-for="phone"></p></div>
+        <div class="field"><span class="label" id="ob-gender-l">Gender</span>
+          <div class="seg" role="radiogroup" aria-labelledby="ob-gender-l">
+            <label><input type="radio" name="gender" value="female"><span>Female</span></label>
+            <label><input type="radio" name="gender" value="male"><span>Male</span></label>
+          </div><p class="field-error" data-for="gender"></p></div>
+      </div>
+      <div class="field"><label for="ob-email">College email</label><input id="ob-email" readonly></div>
+      <p class="field-error" id="ob-error" role="alert"></p>
+      <button class="btn primary" type="submit">Continue to UniHub</button>
+    </form>
+  </section>
+
+  <!-- Home -->
+  <section class="home" id="screen-main" hidden>
+    <header class="topbar">
+      <a class="brand-row" href="./" aria-label="UniHub home"><span class="mark" aria-hidden="true"></span><span class="brand">UniHub</span></a>
+      <button class="avatar-btn" id="avatar-btn" aria-haspopup="dialog" aria-controls="drawer" aria-label="Open your profile">
+        <span class="avatar" id="avatar-initials">U</span>
+      </button>
+    </header>
+
+    <main class="home-main">
+      <div class="greet">
+        <p class="eyebrow" id="today"></p>
+        <h1 id="greeting">Hello</h1>
+        <p class="muted" id="greet-sub">What do you need today?</p>
+      </div>
+
+      <section class="attention" id="attention" aria-label="Needs your attention" aria-live="polite" hidden></section>
+
+      <div class="tiles" id="tiles">
+        <a class="tile food" href="food/index.html" data-open="food">
+          <span class="tile-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 11h18a9 9 0 0 1-18 0zM7 4c0 1.5 1 1.5 1 3M12 3c0 1.5 1 1.5 1 3M17 4c0 1.5 1 1.5 1 3"/></svg></span>
+          <span class="tile-k">Food</span>
+          <span class="tile-h">Order from the canteen</span>
+          <span class="tile-p">Browse menus, see what’s in stock, order ahead and pick up when your token turns ready.</span>
+          <span class="tile-cta">Open Food <span aria-hidden="true">→</span></span>
+        </a>
+      </div>
+      <p class="note" id="open-note" role="status"></p>
+    </main>
+  </section>
+
+  <!-- Profile drawer -->
+  <div class="scrim" id="scrim" hidden></div>
+  <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-name" hidden>
+    <div class="drawer-head">
+      <span class="avatar lg" id="drawer-initials">U</span>
+      <div class="who"><h2 id="drawer-name">You</h2><p id="drawer-email" class="muted"></p></div>
+      <button class="icon-btn" id="drawer-close" aria-label="Close profile">✕</button>
+    </div>
+
+    <div class="drawer-body">
+      <section class="d-sec" aria-labelledby="sec-info">
+        <div class="d-sec-h"><h3 id="sec-info">Personal info</h3><button class="link" id="edit-info">Edit</button></div>
+        <dl class="info" id="info-view">
+          <div><dt>Name</dt><dd data-k="name"></dd></div>
+          <div><dt>Mobile</dt><dd data-k="phone"></dd></div>
+          <div><dt>Email</dt><dd data-k="email"></dd></div>
+          <div><dt>Reg. no.</dt><dd data-k="regNo"></dd></div>
+          <div><dt>Gender</dt><dd data-k="gender"></dd></div>
+        </dl>
+        <form id="info-form" hidden novalidate>
+          <div class="field"><label for="pf-name">Full name</label><input id="pf-name" name="name" autocomplete="name"><p class="field-error" data-for="name"></p></div>
+          <div class="field"><label for="pf-phone">Mobile number</label><input id="pf-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel"><p class="field-error" data-for="phone"></p></div>
+          <div class="field"><label for="pf-reg">Registration number</label><input id="pf-reg" name="regNo"><p class="field-error" data-for="regNo"></p></div>
+          <div class="field"><span class="label" id="pf-gender-l">Gender</span>
+            <div class="seg" role="radiogroup" aria-labelledby="pf-gender-l">
+              <label><input type="radio" name="gender" value="female"><span>Female</span></label>
+              <label><input type="radio" name="gender" value="male"><span>Male</span></label>
+            </div><p class="field-error" data-for="gender"></p></div>
+          <p class="muted small">Your email can’t be changed here because you sign in with it.</p>
+          <div class="row-btns"><button class="btn primary" type="submit">Save</button><button class="btn ghost" type="button" id="cancel-info">Cancel</button></div>
+        </form>
+      </section>
+
+      <section class="d-sec" aria-labelledby="sec-orders">
+        <div class="d-sec-h"><h3 id="sec-orders">Order history</h3>
+          <div class="chips" role="group" aria-label="Show orders from" hidden>
+            <button class="chip" aria-pressed="true" data-filter="all">All</button>
+            <button class="chip" aria-pressed="false" data-filter="food">Food</button>
+          </div>
+        </div>
+        <ul class="orders" id="orders"></ul>
+      </section>
+
+      <section class="d-sec" aria-labelledby="sec-look">
+        <div class="d-sec-h"><h3 id="sec-look">Appearance</h3></div>
+        <div class="seg wide" role="radiogroup" aria-labelledby="sec-look" id="theme-seg">
+          <label><input type="radio" name="theme" value="light"><span>Light</span></label>
+          <label><input type="radio" name="theme" value="dark"><span>Dark</span></label>
+          <label><input type="radio" name="theme" value="system"><span>System</span></label>
+        </div>
+        <p class="muted small">Applies to UniHub and every section inside it.</p>
+      </section>
+
+      <section class="d-sec" aria-labelledby="sec-staff">
+        <div class="d-sec-h"><h3 id="sec-staff">Staff</h3></div>
+        <p class="small"><a href="food/staff.html">Canteen staff</a> · <a href="admin/index.html">Admin</a></p>
+      </section>
+
+      <button class="btn danger-ghost" id="signout">Sign out</button>
+      <details class="danger-zone">
+        <summary>Delete my account</summary>
+        <form id="delete-form" novalidate>
+          <p class="muted small">This removes your UniHub profile. Orders already placed stay with the canteen. To confirm, type DELETE.</p>
+          <label for="del-confirm" class="sr">Type DELETE to confirm</label>
+          <input id="del-confirm" autocomplete="off" placeholder="DELETE">
+          <p class="field-error" id="del-error" role="alert"></p>
+          <button class="btn danger-solid" type="submit">Delete account</button>
+        </form>
+      </details>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
+
+</body></html>

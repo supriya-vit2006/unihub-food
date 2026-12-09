@@ -1,0 +1,20 @@
+{
+  "name": "UniHub Food · VIT Vellore",
+  "short_name": "UniHub Food",
+  "description": "Order from the canteen at VIT Vellore and skip the queue.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f3f6ff",
+  "theme_color": "#1d38a3",
+  "icons": [
+    { "src": "hub/web/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "hub/web/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "hub/web/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Food", "url": "food/index.html" }
+  ]
+}
