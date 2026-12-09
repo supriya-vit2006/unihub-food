@@ -52,7 +52,12 @@ export function createPg(url, { log = () => {} } = {}) {
       s.write(Buffer.concat([int32(8), int32(80877103)]));
       const answer = await new Promise((res, rej) => { s.once('data', (d) => res(String.fromCharCode(d[0]))); s.once('error', rej); });
       if (answer !== 'S') throw new Error('The database does not accept encrypted connections.');
-      s = tls.connect({ socket: s, servername: net.isIP(cfg.host) ? undefined : cfg.host, rejectUnauthorized: cfg.sslmode !== 'no-verify' });
+      s = tls.connect({
+                  socket: s,
+                  servername: net.isIP(cfg.host) ? undefined : cfg.host,
+                  ca: process.env.DATABASE_CA_CERT,
+                  rejectUnauthorized: cfg.sslmode !== 'no-verify'
+     });
       await new Promise((res, rej) => { s.once('secureConnect', res); s.once('error', rej); });
     }
     sock = s;
