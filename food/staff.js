@@ -2,7 +2,7 @@
 // menu and daily stock, sales history with item counts, and the canteen's own settings.
 import { $, $$, esc, money, when, api, toast, live, bar, pill, sheet, staffGate, staffMenu, printBill, clock, todayYmd } from '../hub/web/kit.js';
 
-const actions = bar({ section: 'food', title: 'Canteen owner', back: 'index.html', backLabel: 'Food' });
+const actions = bar({ section: 'food', title: 'Canteen owner', back: '../index.html', backLabel: 'Sign in' });
 staffGate({ expect: 'canteen', title: 'Owner sign in', onReady: start });
 
 async function start(staff) {

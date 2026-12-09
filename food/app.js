@@ -4,8 +4,8 @@ import { $, $$, esc, money, when, api, toast, requireStudent, live, bar, pill, s
 
 const user = await requireStudent();
 const app = $('#app');
-const actions = bar({ section: 'food', title: 'Food' });
-actions.innerHTML = '<a class="btn ghost sm" href="staff.html">🔒 <span class="hide-sm">Owner login</span></a>';
+const actions = bar({ section: 'food', title: 'Food', back: null });
+actions.innerHTML = `<a class="btn ghost sm" href="../index.html?account=1" aria-label="Your profile">👤 <span class="hide-sm">${esc(String(user.name || 'Profile').split(' ')[0])}</span></a>`;
 
 let canteens = [], dishes = [], orders = [];
 let view = 'canteens', open = null, query = '', vegMode = 'all', cat = '';

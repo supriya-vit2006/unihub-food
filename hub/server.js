@@ -349,6 +349,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   const { server, cfg, flush, backend: be } = createApp(cfg0, { backend });
   server.listen(cfg.port, () => {
     console.log(`${cfg.appName} running at http://localhost:${cfg.port} (storage: ${be.kind})`);
+    if (/@(gmail|googlemail|yahoo|outlook|hotmail|live)\./i.test(cfg.mailFrom || '')) console.log('Warning: MAIL_FROM is a free email address (Gmail, Yahoo, Outlook...). Mailbox providers filter these as spam. Use an address on your own domain, authenticated in Brevo.');
     if (!cfg.smtpUrl && !cfg.brevoKey) console.log(cfg.showDevCodes ? 'No email set up: sign-in codes are printed here and shown on screen (test mode).' : 'No email set up (BREVO_API_KEY or SMTP_URL): email sign-in is off.');
   });
   const stop = async () => { flush(); await be.flush().catch(() => {}); process.exit(0); };

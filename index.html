@@ -46,7 +46,7 @@
 
       <form id="code-form" novalidate hidden>
         <h2>Check your email</h2>
-        <p class="muted">We sent a 6-digit code to <strong id="code-email"></strong>. It expires in 10 minutes.</p>
+        <p class="muted">We sent a 6-digit code to <strong id="code-email"></strong>. It expires in 10 minutes. Can’t see it? Check your spam or junk folder.</p>
         <div class="dev-note" id="dev-note" hidden></div>
         <label for="code">Sign-in code</label>
         <input id="code" name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="••••••" class="code-input" required>
@@ -57,6 +57,8 @@
           <button type="button" class="link" id="change-email">Use a different email</button>
         </div>
       </form>
+
+      <p class="staff-links">Canteen owner or admin? <a href="food/staff.html">Owner login</a> · <a href="admin/index.html">Admin login</a></p>
     </div>
   </section>
 
@@ -164,11 +166,6 @@
           <label><input type="radio" name="theme" value="system"><span>System</span></label>
         </div>
         <p class="muted small">Applies to UniHub and every section inside it.</p>
-      </section>
-
-      <section class="d-sec" aria-labelledby="sec-staff">
-        <div class="d-sec-h"><h3 id="sec-staff">Staff</h3></div>
-        <p class="small"><a href="food/staff.html">Canteen staff</a> · <a href="admin/index.html">Admin</a></p>
       </section>
 
       <button class="btn danger-ghost" id="signout">Sign out</button>

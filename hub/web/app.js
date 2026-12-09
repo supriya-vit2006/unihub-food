@@ -25,8 +25,9 @@ async function api(path, opts = {}) {
   return data;
 }
 
+// UniHub Food is a single app: signing in goes straight to Food. This page only stays as the profile page (?account).
+const accountMode = new URLSearchParams(location.search).has('account');
 function show(id) {
-  if (id === 'screen-auth') sessionStorage.removeItem('uh-opened'); // the next sign-in opens Food again
   ['splash', 'screen-auth', 'screen-onboard', 'screen-main'].forEach((s) => { $('#' + s).hidden = s !== id; });
 }
 function toast(msg) {
@@ -271,6 +272,10 @@ function closeDrawer() {
 $('#avatar-btn').addEventListener('click', openDrawer);
 $('#drawer-close').addEventListener('click', closeDrawer);
 $('#scrim').addEventListener('click', closeDrawer);
+// Closing the profile goes back to Food (signing out shows the sign-in page instead).
+const backToFood = () => { if (accountMode && $('#screen-main') && !$('#screen-main').hidden) location.replace('food/index.html'); };
+$('#drawer-close').addEventListener('click', backToFood); $('#scrim').addEventListener('click', backToFood);
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') backToFood(); });
 document.addEventListener('keydown', (e) => {
   if ($('#drawer').hidden) return;
   if (e.key === 'Escape') closeDrawer();
@@ -331,8 +336,9 @@ function route() {
     show('screen-onboard'); $('#ob-name').focus(); return;
   }
   // This is the Food app: after signing in, go straight to it (the back arrow in Food returns to this page).
-  if (!sessionStorage.getItem('uh-opened')) { sessionStorage.setItem('uh-opened', '1'); location.replace('food/index.html'); return; }
-  greet(); show('screen-main'); loadOrders(); loadAttention(); watchLive();
+  if (!accountMode) { location.replace('food/index.html'); return; }
+  document.body.classList.add('account-only');
+  greet(); show('screen-main'); loadOrders(); loadAttention(); watchLive(); openDrawer();
 }
 
 // Installable app: cache the hub so it opens even on a weak connection.

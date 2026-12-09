@@ -1,6 +1,6 @@
 // UniHub service worker. It only handles the hub's own files; module pages (and their own
 // service workers) and every /api request go straight to the network.
-const CACHE = 'unihub-food-v1';
+const CACHE = 'unihub-food-v2';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'hub/web/theme.css', 'hub/web/hub.css', 'hub/web/app.js',
   'hub/web/sync.js', 'hub/web/icon.svg', 'hub/web/icon-192.png'];
 

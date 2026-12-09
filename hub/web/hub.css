@@ -192,3 +192,6 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 @media (prefers-reduced-motion: reduce) { .att { transition: none; } }
 
 .tiles { grid-template-columns: 1fr; } .tile { grid-column: auto; }
+
+.account-only main { display: none; }
+.staff-links { margin: 18px 0 0; padding-top: 14px; border-top: 1px solid rgba(128, 128, 150, .28); font-size: .88rem; text-align: center; }

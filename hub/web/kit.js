@@ -74,11 +74,11 @@ export const ICONS = {
 };
 
 // Top bar with the back link, section icon and title, and a slot for buttons.
-export function bar({ section, title, back = '../index.html', backLabel = 'Campus Hub' }) {
+export function bar({ section, title, back = '../index.html', backLabel = 'UniHub' }) {
   const el = document.createElement('header');
   el.className = 'bar';
   el.innerHTML = `<div class="bar-in">
-    <a class="back" href="${back}" aria-label="Back to ${esc(backLabel)}"><span aria-hidden="true">←</span> <span class="back-txt">${esc(backLabel)}</span></a>
+    ${back === null ? '' : `<a class="back" href="${back}" aria-label="Back to ${esc(backLabel)}"><span aria-hidden="true">←</span> <span class="back-txt">${esc(backLabel)}</span></a>`}
     <div class="bar-title"><span class="ico ${section}" aria-hidden="true">${ICONS[section] || ''}</span><h1>${esc(title)}</h1></div>
     <div class="bar-actions" id="bar-actions"></div></div>`;
   document.body.prepend(el);
